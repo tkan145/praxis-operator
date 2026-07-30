@@ -1,0 +1,27 @@
+# permissions for end users to edit praxis.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/name: praxis-operator
+    app.kubernetes.io/managed-by: kustomize
+  name: praxis-editor-role
+rules:
+- apiGroups:
+  - apps.praxis.fast
+  resources:
+  - praxis
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - apps.praxis.fast
+  resources:
+  - praxis/status
+  verbs:
+  - get

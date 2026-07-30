@@ -1,0 +1,23 @@
+# permissions for end users to view praxis.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/name: praxis-operator
+    app.kubernetes.io/managed-by: kustomize
+  name: praxis-viewer-role
+rules:
+- apiGroups:
+  - apps.praxis.fast
+  resources:
+  - praxis
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apps.praxis.fast
+  resources:
+  - praxis/status
+  verbs:
+  - get
